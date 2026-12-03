@@ -2944,7 +2944,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70346b62df62726409bf2d3de5160104, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  NomeDaFase: OnibusIndo
+  NomeDaFase: OnibusIndo 1
 --- !u!61 &1138400985
 BoxCollider2D:
   m_ObjectHideFlags: 0
