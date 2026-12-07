@@ -48,6 +48,9 @@ TagManager:
   - name: Fareground
     uniqueID: 399899303
     locked: 0
+  - name: ALERTA
+    uniqueID: 3462102537
+    locked: 0
   - name: ParedeTapa
     uniqueID: 659524421
     locked: 0

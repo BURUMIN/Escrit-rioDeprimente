@@ -6,6 +6,8 @@ public class TypingTrigger2D : MonoBehaviour
 {
     [Header("Referências")]
     public TypingManager typingManager;
+    public EnergyManager energyManager;
+
     public KeyCode interactKey = KeyCode.E;
 
     // Suporta TextMeshPro (Canvas UI) ou TextMeshPro (World 3D)
@@ -17,6 +19,8 @@ public class TypingTrigger2D : MonoBehaviour
 
     private bool isPlayerInRange = false;
     private bool isMiniGameRunning = false;
+    [SerializeField] private GameObject Alerta;
+    private bool participouDoMinigame = false;
 
     void Start()
     {
@@ -44,48 +48,60 @@ public class TypingTrigger2D : MonoBehaviour
     }
 
     void StartMiniGame()
+{
+    if (typingManager == null)
     {
-        if (typingManager == null)
-        {
-            Debug.LogError("[TypingTrigger2D] TypingManager não está atribuído no Inspector!");
-            return;
-        }
-
-        isMiniGameRunning = true;
-        SetPromptActive(false);
-
-        if (playerScript != null)
-        {
-            playerScript.SetCanMove(false);
-        }
-
-        typingManager.StartMiniGame();
+        Debug.LogError("[TypingTrigger2D] TypingManager não está atribuído no Inspector!");
+        return;
     }
+
+    participouDoMinigame = true;
+    isMiniGameRunning = true;
+    SetPromptActive(false);
+
+    if (playerScript != null)
+    {
+        playerScript.SetCanMove(false);
+    }
+
+    typingManager.StartMiniGame();
+}
 
     void EndMiniGame()
+{
+    isMiniGameRunning = false;
+
+    if (playerScript != null)
     {
-        isMiniGameRunning = false;
-
-        if (playerScript != null)
-        {
-            playerScript.SetCanMove(true);
-        }
-
-        if (isPlayerInRange)
-        {
-            SetPromptActive(true);
-        }
+        playerScript.SetCanMove(true);
     }
+
+    if (isPlayerInRange)
+    {
+        SetPromptActive(true);
+    }
+}
 
     void HandleSuccess()
-    {
-        EndMiniGame();
-    }
+{
+    if (!participouDoMinigame) return;
 
-    void HandleFailure()
-    {
-        EndMiniGame();
-    }
+    participouDoMinigame = false;
+
+    EndMiniGame();
+
+    energyManager.AddEnergy();
+
+    Destroy(Alerta);
+}
+
+void HandleFailure()
+{
+    if (!participouDoMinigame) return;
+
+    participouDoMinigame = false;
+    EndMiniGame();
+}
 
     private void SetPromptActive(bool active)
     {
